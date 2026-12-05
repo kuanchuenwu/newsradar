@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: newsradar
+    runtime: python
+    plan: starter
+    buildCommand: "python -m compileall -q app.py agent.py"
+    startCommand: "python app.py"
+    healthCheckPath: /health
+    numInstances: 1
+    disk:
+      name: newsradar-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_PATH
+        value: /var/data/newsradar.sqlite3
+      - key: APP_PASSWORD
+        sync: false
+      - key: DEMO_MODE
+        value: "0"
